@@ -1,0 +1,43 @@
+// ============================================================
+//  config.h – Alle Einstellungen an EINER Stelle
+// ============================================================
+#ifndef CONFIG_H
+#define CONFIG_H
+
+// ---------- WLAN ----------
+#define WIFI_SSID       "DEIN_WLAN_NAME"   // <- hier eintragen
+#define WIFI_PASSWORD   "DEIN_WLAN_PASSWORT"   // <- hier eintragen
+
+// Zeitzone Deutschland (inkl. Sommerzeit-Regel)
+#define NTP_SERVER      "pool.ntp.org"
+#define TZ_INFO         "CET-1CEST,M3.5.0,M10.5.0/3"
+
+// ---------- Pinbelegung (ESP32 DevKit) ----------
+#define PIN_RELAY_PUMPE      26   // Relais, das die Pumpe schaltet
+#define PIN_BODENFEUCHTE      34   // Analogausgang Bodenfeuchtesensor (ADC1, nur GPIO 32-39 nutzbar!)
+#define PIN_DHT22              27   // Datenleitung DHT22 (Temperatur/Luftfeuchte)
+#define PIN_STATUS_LED          2   // Onboard-LED, zeigt WLAN-Status
+
+// ---------- Relais-Logik ----------
+// Viele Relaismodule schalten "invertiert" (LOW = an). Falls deine Pumpe
+// sich beim Hochladen sofort einschaltet, hier auf true stellen.
+#define RELAY_AKTIV_LOW   false
+
+// ---------- Bodenfeuchtesensor kalibrieren ----------
+// Rohwerte des Analogsensors: trocken (an Luft) und nass (in Wasser) messen
+// und hier eintragen. Damit rechnet der ESP32 den Rohwert in Prozent um.
+#define BODEN_TROCKEN_ROHWERT   3000   // Messwert an der Luft (trocken)
+#define BODEN_NASS_ROHWERT       1200   // Messwert in Wasser getaucht (nass)
+
+// ---------- Standardwerte (können später über die Website geändert werden) ----------
+#define STANDARD_AUTO_MODUS        true   // automatische Bewässerung bei Trockenheit an/aus
+#define STANDARD_FEUCHTE_SCHWELLE    30   // % Bodenfeuchte, unter dem automatisch bewässert wird
+#define STANDARD_BEWAESSERUNG_SEK    15   // Sekunden, die die Pumpe pro Bewässerung läuft
+#define STANDARD_AUTO_SPERRE_MIN    60   // Minuten Mindestabstand zwischen zwei Auto-Bewässerungen
+
+// ---------- Sensor-Intervalle ----------
+#define SENSOR_INTERVALL_MS      5000    // wie oft Sensoren gelesen werden (ms)
+#define HISTORIE_INTERVALL_MS  900000    // wie oft ein Eintrag ins Verlaufs-Log geschrieben wird (15 Min)
+#define HISTORIE_MAX_EINTRAEGE     200    // maximale Anzahl gespeicherter Verlaufs-Einträge (Ringpuffer)
+
+#endif
